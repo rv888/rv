@@ -181,4 +181,72 @@ h1, h2, h3, h4, h5, h6 {
 .top-section {
   padding-bottom: 20px; }
 
+/* Portfolio additions reuse the existing monochrome typography and spacing. */
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 30px;
+  margin-top: 20px; }
+.experience-entry h3 {
+  color: #fff;
+  font-size: 25px;
+  margin-top: 10px; }
+.red-section .experience-scope {
+  color: #ddd;
+  font-size: 16px;
+  line-height: 1.5; }
+.experience-entry p {
+  line-height: 1.5; }
+.red-section .relationship-note {
+  border-top: 1px solid #666;
+  padding-top: 16px;
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.6; }
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 20px; }
+.portfolio-grid h3 {
+  font-size: 24px;
+  margin-top: 0;
+  line-height: 1.3; }
+.portfolio-names {
+  list-style: none;
+  padding-left: 0;
+  font-size: 18px;
+  line-height: 1.7; }
+.portfolio-section .portfolio-note {
+  font-size: 16px;
+  line-height: 1.6; }
+.film-projects {
+  width: 100%;
+  table-layout: fixed;
+  color: #333;
+  font-size: 18px;
+  margin-top: 20px;
+  margin-bottom: 10px; }
+.film-projects th, .film-projects td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #ddd;
+  vertical-align: top;
+  overflow-wrap: break-word; }
+.film-projects th:first-child {
+  padding-left: 0;
+  width: 40%; }
+.film-projects th:nth-child(2) {
+  width: 38%; }
+.film-projects tbody th {
+  font-weight: normal; }
+@media only screen and (max-width: 767px) {
+  .experience-grid, .portfolio-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px; }
+  .film-projects {
+    font-size: 16px; }
+  .film-projects th, .film-projects td {
+    padding: 10px 5px; }
+}
+
 /*# sourceMappingURL=style.css.map */
