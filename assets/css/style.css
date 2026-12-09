@@ -249,4 +249,46 @@ h1, h2, h3, h4, h5, h6 {
     padding: 10px 5px; }
 }
 
+/* Compact credentials and service summaries follow the existing typography. */
+.credentials-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 24px;
+  border-top: 1px solid #ddd;
+  margin: 20px 0 0;
+  padding-top: 16px;
+  color: #555; }
+.credentials-strip dt {
+  font-size: 18px;
+  margin-bottom: 4px; }
+.credentials-strip dd {
+  font-size: 14px;
+  line-height: 1.5; }
+.consulting-services {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none; }
+.consulting-services li {
+  margin-bottom: 16px; }
+.consulting-services h3 {
+  font-size: 24px;
+  margin: 0 0 6px; }
+.consulting-services p {
+  font-size: 18px;
+  line-height: 1.5; }
+.engagement-list {
+  padding-left: 22px;
+  margin: 16px 0;
+  color: #333;
+  font-size: 18px;
+  line-height: 1.6; }
+@media only screen and (max-width: 767px) {
+  .credentials-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media only screen and (max-width: 359px) {
+  .credentials-strip {
+    grid-template-columns: minmax(0, 1fr); }
+}
+
 /*# sourceMappingURL=style.css.map */
