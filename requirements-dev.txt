@@ -1,0 +1,2 @@
+# Static content regression checks: python -m unittest discover -s tests -v
+beautifulsoup4==4.15.0
