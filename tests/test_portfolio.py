@@ -77,8 +77,8 @@ class PortfolioTests(unittest.TestCase):
         self.assertTrue(table.caption)
         self.assertEqual(len(table.select('thead th[scope="col"]')), 3)
         self.assertEqual(len(table.select('tbody th[scope="row"]')), 5)
-        self.assertIn('not direct consulting clients',
-                      self.page.select_one('#film-contribution').get_text())
+        self.assertEqual('My role across these projects was the development of their official promotional websites.',
+                         self.page.select_one('#film-contribution').get_text())
 
     def test_structured_data_has_no_new_company_affiliations(self):
         records = [json.loads(s.string) for s in self.page.select('script[type="application/ld+json"]')]
