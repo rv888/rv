@@ -10,4 +10,8 @@
   <loc>https://www.ryanvinson.com/</loc>
   <changefreq>monthly</changefreq>
 </url>
+<url>
+  <loc>https://ryanvinson.com/two-weeks-with-a-cto/</loc>
+  <changefreq>monthly</changefreq>
+</url>
 </urlset>

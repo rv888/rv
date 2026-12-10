@@ -57,7 +57,10 @@ class PositioningTests(unittest.TestCase):
         self.assertEqual(self.source.split('<h4 class="my-technologies">CREATION</h4>')[1],
                          str(subprocess.check_output(['git', 'show', 'f3b3faf:index.html'], cwd=ROOT, text=True)).split('<h4 class="my-technologies">CREATION</h4>')[1])
         for selector, attribute in [('a', 'href'), ('iframe', 'src')]:
-            self.assertEqual([e.get(attribute) for e in self.page.select(selector)], [e.get(attribute) for e in self.base.select(selector)])
+            # Only the explicitly requested new navigation link may be added.
+            self.assertEqual([e.get(attribute) for e in self.page.select(selector)
+                              if e.get(attribute) != '/two-weeks-with-a-cto/'],
+                             [e.get(attribute) for e in self.base.select(selector)])
         self.assertNotIn('\u2014', self.page.get_text())
 
     def test_broader_seo_and_valid_service_schema(self):
