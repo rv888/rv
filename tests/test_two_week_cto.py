@@ -24,7 +24,7 @@ class TwoWeekCTOTests(unittest.TestCase):
         self.assertIn('agreed scope, time commitment', page.get_text())
 
     def test_navigation_context_and_sitemap(self):
-        for path in ['index.html', '5-types-of-cto/index.html']:
+        for path in ['5-types-of-cto/index.html']:
             page = BeautifulSoup((ROOT / path).read_text(), 'html.parser')
             self.assertIsNotNone(page.select_one('.blackbar a[href="' + ROUTE + '"]'), path)
         article = BeautifulSoup((ROOT / '5-types-of-cto/index.html').read_text(), 'html.parser')
@@ -33,6 +33,29 @@ class TwoWeekCTOTests(unittest.TestCase):
         sitemap = ET.parse(ROOT / 'sitemap.xml')
         self.assertIn('https://ryanvinson.com' + ROUTE,
                       [e.text for e in sitemap.iter() if e.tag.endswith('}loc')])
+
+    def test_homepage_callout_placement_and_preservation(self):
+        import subprocess
+        page = BeautifulSoup((ROOT / 'index.html').read_text(), 'html.parser')
+        base = BeautifulSoup(subprocess.check_output(
+            ['git', 'show', '3d801c8:index.html'], cwd=ROOT, text=True), 'html.parser')
+        callout = page.select_one('.two-week-callout')
+        self.assertIsNotNone(callout, 'Homepage engagement callout missing')
+        self.assertEqual(callout.h2.get_text(), 'Two Weeks With a CTO')
+        self.assertEqual([p.get_text(' ', strip=True) for p in callout.select('p')], [
+            'Experienced technology leadership. Two weeks. One flat fee. No ongoing commitment.',
+            'Get an independent assessment of your technology, engineering operations and strategic direction.',
+            'Explore the two-week CTO engagement →'])
+        self.assertEqual(callout.find_previous_sibling().select_one('a')['href'], '/5-types-of-cto/')
+        self.assertEqual(callout.a['href'], ROUTE)
+        self.assertIsNone(page.select_one('.blackbar a[href="' + ROUTE + '"]'))
+        base.select_one('.blackbar a[href="' + ROUTE + '"]').decompose()
+        self.assertEqual(page.select_one('.blackbar').prettify(), base.select_one('.blackbar').prettify())
+        hire = page.find('h4', string='Hire Me').find_parent(class_='white-section')
+        self.assertEqual(hire.select_one('a[href="' + ROUTE + '"]').get_text(), 'Explore the two-week CTO engagement')
+        self.assertEqual(len(page.select('a[href="' + ROUTE + '"]')), 2)
+        self.assertEqual((ROOT / 'two-weeks-with-a-cto/index.html').read_bytes(),
+                         subprocess.check_output(['git', 'show', '3d801c8:two-weeks-with-a-cto/index.html'], cwd=ROOT))
 
     def test_metadata_and_local_targets(self):
         page = BeautifulSoup((ROOT / ROUTE.strip('/') / 'index.html').read_text(), 'html.parser')
