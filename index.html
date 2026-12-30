@@ -186,6 +186,26 @@
             text-decoration: underline;
         }
         .two-week-callout a:hover, .two-week-callout a:focus { color: #105678; }
+        .consulting-services > li.ai-automation-service {
+            background: #f5faff;
+            border-left: 3px solid #28abed;
+            margin: 18px 0;
+            padding: 18px 20px;
+        }
+        .ai-automation-service h3 { color: #1678a8; }
+        .ai-automation-service p { line-height: 1.55; }
+        .ai-automation-service ul {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 24px;
+            margin: 12px 0 0;
+            padding-left: 20px;
+        }
+        .ai-automation-service li { margin: 0; }
+        @media (max-width: 767px) {
+            .consulting-services > li.ai-automation-service { padding: 16px; }
+            .ai-automation-service ul { grid-template-columns: 1fr; gap: 8px; }
+        }
     </style>
 </head>
 <script>
@@ -279,9 +299,22 @@
                     I provide technology leadership, architectural guidance and hands-on engineering across new products and established systems.
                 </p>
                 <ul class="consulting-services">
+                    <li class="ai-automation-service">
+                        <h3>AI Agents, Systems &amp; Business Automation</h3>
+                        <p>I help businesses, from solo entrepreneurs to established companies, identify opportunities to automate repetitive tasks, streamline operations and reduce manual workloads.</p>
+                        <p>With decades of hands-on software development and automation experience, I evaluate existing business processes, determine where traditional automation and AI can add meaningful value, and design reliable solutions tailored to how each business operates.</p>
+                        <p>Areas I can help with include:</p>
+                        <ul>
+                            <li>Custom AI agents and intelligent workflows</li>
+                            <li>Business process assessment and automation strategy</li>
+                            <li>Automated data processing, research and reporting</li>
+                            <li>Integration between existing tools, platforms and APIs</li>
+                            <li>Content management and operational automation</li>
+                            <li>System monitoring and maintenance automation</li>
+                        </ul>
+                    </li>
                     <li><h3>Fractional CTO &amp; Technology Leadership</h3><p>Technology strategy, architectural oversight, engineering leadership, technical roadmaps, hiring and executive-level technology guidance.</p></li>
                     <li><h3>Software Architecture &amp; Modernization</h3><p>Architecture reviews, legacy system modernization, API development, platform scalability, infrastructure optimization and technical debt management.</p></li>
-                    <li><h3>AI Systems &amp; Automation</h3><p>Practical AI integration, agent workflows, intelligent automation, data processing and AI-assisted software engineering.</p></li>
                     <li><h3>Security, Compliance &amp; Reliability</h3><p>Technical risk assessment, secure application architecture, HIPAA-sensitive systems, SOC 2 readiness and operational reliability.</p></li>
                     <li><h3>Technical Advisory &amp; Due Diligence</h3><p>Independent technology assessments, architectural reviews, technical guidance for founders and executives, vendor evaluation and technology investment decisions.</p></li>
                     <li><h3>Media &amp; Streaming Infrastructure</h3><p>Video delivery, streaming architecture, content management pipelines, distributed media applications and associated infrastructure.</p></li>
